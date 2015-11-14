@@ -1,4 +1,5 @@
 * article/
+* category/
 * block/
   * category.html
   * header.html
