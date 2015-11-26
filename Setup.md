@@ -26,9 +26,6 @@ server {
 
 MySQL Data
 ```sql
-
-
-
 CREATE TABLE IF NOT EXISTS `gb_article` (
   `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键ID',
   `uid` int(10) UNSIGNED NOT NULL COMMENT '作者UID',
@@ -112,7 +109,5 @@ CREATE TABLE IF NOT EXISTS `gb_user` (
   `login_time` timestamp NOT NULL DEFAULT '0000-00-00 00:00:00' COMMENT '用户登录境',
   PRIMARY KEY (`id`)
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8 COMMENT='用户数据表';
-
-
 
 ```
