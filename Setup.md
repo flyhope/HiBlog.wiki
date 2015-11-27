@@ -1,4 +1,5 @@
 <div># Nginx Vhost
+
 ```
 server {
         listen   127.0.0.1:80;
@@ -24,7 +25,7 @@ server {
 }
 ```
 
-MySQL Data
+# MySQL Data
 ```sql
 CREATE TABLE IF NOT EXISTS `gb_article` (
   `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键ID',
@@ -109,5 +110,9 @@ CREATE TABLE IF NOT EXISTS `gb_user` (
   `login_time` timestamp NOT NULL DEFAULT '0000-00-00 00:00:00' COMMENT '用户登录境',
   PRIMARY KEY (`id`)
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8 COMMENT='用户数据表';
+```
 
+# MySQL Insert Data
+```sql
+INSERT INTO `gb_config` (`k`, `v`) VALUES ('github_client_id', '$your_github_clientid'), ('github_client_secret', '$your_github_client_secret');
 ```
