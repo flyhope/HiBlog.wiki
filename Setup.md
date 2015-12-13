@@ -1,4 +1,5 @@
-<div># Nginx Vhost
+<div>
+# Nginx Vhost
 
 ```
 server {
@@ -98,10 +99,6 @@ CREATE TABLE IF NOT EXISTS `gb_theme_resource` (
   UNIQUE KEY `unq_tpl_id_resource_name` (`tpl_id`,`resource_name`)
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8 COMMENT='博客模板资源';
 
-INSERT INTO `gb_theme_resource` (`id`, `tpl_id`, `resource_name`, `content`, `update_time`) VALUES
-(1, 1, 'article', '<h1><!--{$article.title}--></h1>\r\n<div><!--{$article.content}--></div>\r\n<div><!--{$article.create_time}--></div>', '2015-11-09 13:43:23'),
-(2, 1, 'category', '<ul>\r\n<!--{foreach from=$categorys item=value}-->\r\n<li><a href="/category/<!--{$value.alias|escape}-->.html"><!--{$value.name}--></a></li>\r\n<!--{/foreach}-->\r\n</ul>', '2015-11-14 14:53:47');
-
 CREATE TABLE IF NOT EXISTS `gb_user` (
   `id` int(10) UNSIGNED NOT NULL COMMENT 'GITHUB用户UID',
   `github_access_token` varchar(255) NOT NULL DEFAULT '' COMMENT 'GITHUB的授权AccessToken',
@@ -110,9 +107,21 @@ CREATE TABLE IF NOT EXISTS `gb_user` (
   `login_time` timestamp NOT NULL DEFAULT '0000-00-00 00:00:00' COMMENT '用户登录境',
   PRIMARY KEY (`id`)
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8 COMMENT='用户数据表';
+
+CREATE TABLE `gb_publish_task` (
+  `uid` int(10) UNSIGNED NOT NULL COMMENT '用户UID',
+  `type` tinyint(4) NOT NULL COMMENT '发布类别',
+  `metadata` text NOT NULL COMMENT '元数据',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='发布管理';
+ALTER TABLE `gb_publish_task`
+  ADD PRIMARY KEY (`uid`);
 ```
 
 # MySQL Insert Data
 ```sql
 INSERT INTO `gb_config` (`k`, `v`) VALUES ('github_client_id', '$your_github_clientid'), ('github_client_secret', '$your_github_client_secret');
+INSERT INTO `gb_theme_resource` (`id`, `tpl_id`, `resource_name`, `content`, `update_time`) VALUES
+(1, 1, 'article', '<h1><!--{$article.title}--></h1>\r\n<div><!--{$article.content}--></div>\r\n<div><!--{$article.create_time}--></div>', '2015-11-09 13:43:23'),
+(2, 1, 'category', '<ul>\r\n<!--{foreach from=$categorys item=value}-->\r\n<li><a href="/category/<!--{$value.alias|escape}-->.html"><!--{$value.name}--></a></li>\r\n<!--{/foreach}-->\r\n</ul>', '2015-11-14 14:53:47');
 ```
