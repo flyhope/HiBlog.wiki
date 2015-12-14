@@ -1,3 +1,5 @@
+* index/
+  首页
 * article/
 * category/
 * block/
