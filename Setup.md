@@ -1,4 +1,4 @@
-<div><div><div><div><div><div><div><div><div><div><div>
+<div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div>
 # Nginx Vhost
 
 ```
@@ -122,10 +122,7 @@ ALTER TABLE `gb_publish_task`
 ```sql
 INSERT INTO `gb_config` (`k`, `v`) VALUES ('github_client_id', '$your_github_clientid'), ('github_client_secret', '$your_github_client_secret');
 
-INSERT INTO `gb_theme_resource` (`id`, `tpl_id`, `resource_name`, `content`, `update_time`) VALUES
-(1, 1, 'article', '<h1><!--{$article.title}--></h1>\r\n<div><!--{$article.content}--></div>\r\n<div><!--{$article.create_time}--></div>', '2015-11-09 13:43:23'),
-(2, 1, 'category', '<ul>\r\n<!--{foreach from=$categorys item=value}-->\r\n<li><a href="/category/<!--{$value.alias|escape}-->.html"><!--{$value.name}--></a></li>\r\n<!--{/foreach}-->\r\n</ul>', '2015-11-14 14:53:47');
-
+INSERT INTO `gb_theme_main` (`id`, `alias_id`, `name`, `user_id`, `pic`, `create_time`) VALUES(1, 0, '默认模板', 0, '', '2015-11-07 21:16:48');
 
 INSERT IGNORE INTO `gb_theme_resource` (`tpl_id`, `resource_name`, `content`, `update_time`) VALUES
 ( 1, 'article', '<!--{extends file=''tpl:block-main''}-->\n<!--{block name=title}--><!--{$article.title|escape}--> - <!--{$blog.data.name}--><!--{/block}-->\n<!--{block name=content}-->\n<ol class="breadcrumb">\n    <li>\n        <a href="/">首页</a>\n    </li>\n    <li>\n        <a href="/category/<!--{$category.alias}-->-1.html"><!--{$category.name|escape}--></a>\n    </li>\n    <li class="active"><!--{$article.title|escape}--></li>\n</ol>\n\n<article class="panel panel-default panel-article">\n    <div class="panel-body">\n        <h1><!--{$article.title|escape}--></h1>\n        <!--{$article.content}-->\n    </div>\n    <div class="panel-footer">\n        <time datetime="<!--{$article.create_time}-->" pubdate="<!--{$publish_date}-->" class="glyphicon glyphicon-calendar">\n            <!--{$article.create_time}-->\n        </time>\n        \n        <div class="bshare-custom share"><a title="分享到QQ空间" class="bshare-qzone"></a><a title="分享到新浪微博" class="bshare-sinaminiblog"></a><a title="分享到人人网" class="bshare-renren"></a><a title="分享到腾讯微博" class="bshare-qqmb"></a><a title="分享到网易微博" class="bshare-neteasemb"></a><a title="更多平台" class="bshare-more bshare-more-icon more-style-sharethis"></a><span class="BSHARE_COUNT bshare-share-count">0</span></div><script type="text/javascript" charset="utf-8" src="http://static.bshare.cn/b/buttonLite.js#style=-1&amp;uuid=&amp;pophcol=2&amp;lang=zh"></script><script type="text/javascript" charset="utf-8" src="http://static.bshare.cn/b/bshareC0.js"></script>\n \n    </div>\n</article>\n\n<!--{if $blog.data.comment_duoshuo}-->\n<div id="comment" class="comment-content panel panel-default">\n    <div class="panel-heading">评论</div>\n    <div class="panel-body">\n        <div class="ds-thread" data-thread-key="<!--{$article.id}-->" data-title="<!--{$article.title|escape}-->"></div>\n    </div>\n</div>\n<!--{/if}-->\n<!--{/block}-->', '2016-01-02 08:02:10'),
