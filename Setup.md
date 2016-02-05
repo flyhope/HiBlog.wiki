@@ -1,4 +1,4 @@
-<div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div>
+<div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div>
 # Nginx Vhost
 
 ```
@@ -106,17 +106,17 @@ CREATE TABLE IF NOT EXISTS `gb_user` (
   PRIMARY KEY (`id`)
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8 COMMENT='用户数据表';
 
-CREATE TABLE `gb_publish_task` (
-  `id` int(10) UNSIGNED NOT NULL,
-  `uid` int(10) UNSIGNED NOT NULL COMMENT '用户UID',
-  `connection_id` int(10) UNSIGNED NOT NULL COMMENT '关联ID',
+CREATE TABLE IF NOT EXISTS `gb_publish_task` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `uid` int(10) unsigned NOT NULL COMMENT '用户UID',
+  `connection_id` int(10) unsigned NOT NULL COMMENT '关联ID',
   `type` tinyint(4) NOT NULL COMMENT '发布类别',
   `metadata` text NOT NULL COMMENT '元数据',
-  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间'
-) ENGINE=MyISAM DEFAULT CHARSET=utf8 COMMENT='发布管理';
-ALTER TABLE `gb_publish_task`
-  ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `unq_uid_type_connection` (`uid`,`type`,`connection_id`) USING BTREE;
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `unq_uid_type_connection` (`uid`,`type`,`connection_id`) USING BTREE
+) ENGINE=MyISAM  DEFAULT CHARSET=utf8 COMMENT='发布管理';
+
 ```
 
 # MySQL Insert Data
