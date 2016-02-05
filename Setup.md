@@ -1,4 +1,4 @@
-<div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div>
+<div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div>
 # Nginx Vhost
 
 ```
@@ -86,8 +86,6 @@ CREATE TABLE IF NOT EXISTS `gb_theme_main` (
   UNIQUE KEY `unq_user_name` (`user_id`,`name`) USING BTREE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8 COMMENT='模板表';
 
-INSERT INTO `gb_theme_main` (`id`, `alias_id`, `name`, `user_id`, `pic`, `create_time`) VALUES
-(1, 0, '默认模板', 0, '', '2015-11-08 05:16:48');
 
 CREATE TABLE IF NOT EXISTS `gb_theme_resource` (
   `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键ID',
