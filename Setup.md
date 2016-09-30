@@ -1,5 +1,13 @@
-<div><div><div><div><div><div><div><div><div><div><div><div>
-# Nginx Vhost
+# 安装步骤
+
+1. 注册登录github账号。
+2. 新增一项目 xxx.github.io (xx为你的github用户名)。
+3. 搭建服务使用Github授权登录。
+
+
+# 服务配置
+
+## Nginx Vhost
 
 ```
 server {
@@ -117,9 +125,19 @@ CREATE TABLE IF NOT EXISTS `gb_publish_task` (
   UNIQUE KEY `unq_uid_type_connection` (`uid`,`type`,`connection_id`) USING BTREE
 ) ENGINE=MyISAM  DEFAULT CHARSET=utf8 COMMENT='发布管理';
 
+CREATE TABLE IF NOT EXISTS `gb_near` (
+  `uid` int(10) unsigned NOT NULL COMMENT 'Github UID',
+  `login` varchar(64) NOT NULL DEFAULT '' COMMENT '用户登录字符串',
+  `location` point NOT NULL COMMENT '位置',
+  `ip` int(10) unsigned NOT NULL COMMENT 'IP地址',
+  `update_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '数据更新时间',
+  PRIMARY KEY (`uid`),
+  UNIQUE KEY `unq_login` (`login`)
+) ENGINE=MyISAM DEFAULT CHARSET=utf8 COMMENT='附近的极客';
+
 ```
 
-# MySQL Insert Data
+## MySQL Insert Data
 ```sql
 INSERT INTO `gb_config` (`k`, `v`) VALUES ('github_client_id', '$your_github_clientid'), ('github_client_secret', '$your_github_client_secret');
 
