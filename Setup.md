@@ -1,10 +1,18 @@
 # 安装步骤
 
 1. 注册登录github账号。
-2. 新增一项目 xxx.github.io (xx为你的github用户名)。
-3. 搭建服务使用Github授权登录。
-4. 我测试下能不能改wiki
-
+2. 创建pages项目。
+  1. 新增项目 xxx.github.io (xx为你的github用户名)。
+  2. 在Settings -> Developer settings -> OAuth applications中创建应用
+  3. 在新创建的应用中填写一些信息
+    Homepage URL: http://localhost(该URL为部署爱极客程序的web地址）
+    Authorization callback URL: http://localhost/user/github/oauth
+  4. 获取Client ID 和 Client Secret（下面有用到）
+3. 搭建爱极客服务使用Github授权登陆。
+  1. 配置nginx/apache
+  2. 手动导入SQL（见下面）
+  3. 手动改写gb_kv（使用client id与client secret）
+4. 访问http://localhost，开启爱极客之旅吧
 
 # 服务配置
 
