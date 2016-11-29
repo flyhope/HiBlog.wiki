@@ -11,7 +11,7 @@
 3. 搭建爱极客服务使用Github授权登陆。
   1. 配置nginx/apache
   2. 手动导入SQL（见下面）
-  3. 手动改写gb_kv（使用client id与client secret）
+  3. 手动改写gb_config表记录（使用client id与client secret）
   4. 改写conf/env.ini配置
 4. 访问http://localhost，开启爱极客之旅吧
 
