@@ -3,6 +3,7 @@
 1. 注册登录github账号。
 2. 新增一项目 xxx.github.io (xx为你的github用户名)。
 3. 搭建服务使用Github授权登录。
+4. 我测试下能不能改wiki
 
 
 # 服务配置
