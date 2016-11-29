@@ -43,6 +43,39 @@ server {
 }
 ```
 
+## Apache Vhost
+
+```
+<VirtualHost _default_:80>
+  ServerAdmin admin@ihuxu.com
+  DocumentRoot /var/www/html/ga.ihuxu.com
+  ServerName ga.ihuxu.com
+  ErrorLog logs/ga.ihuxu.com-error_log
+  TransferLog logs/ga.ihuxu.com-access_log
+  <Directory /var/www/html/easdemo.echenxin.com>
+    DirectoryIndex index.php index.html
+  </Directory>
+</VirtualHost>
+```
+
+## Apache .htaccess
+
+```
+<IfModule mod_rewrite.c>
+  Options +FollowSymlinks
+  RewriteEngine On
+
+  RewriteCond %{REQUEST_URI} ^/static
+  RewriteCond %{REQUEST_FILENAME} !-d 
+  RewriteCond %{REQUEST_FILENAME} !-f 
+  RewriteRule ^static/(js|css)/(.+)&(.+)$ index.php/minify/show?g=$2&$3 [QSA,PT,L]
+
+  RewriteCond %{REQUEST_FILENAME} !-d 
+  RewriteCond %{REQUEST_FILENAME} !-f 
+  RewriteRule ^(.*)$ index.php/$1 [QSA,PT,L]
+</IfModule>
+```
+
 # MySQL Data
 ```sql
 CREATE TABLE IF NOT EXISTS `gb_article` (
